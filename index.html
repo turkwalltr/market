@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BroşürMarket</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#e8175d;--p2:#ff6b35;--pd:#c0134e;
+  --bg:#0f1117;--bg2:#181c27;--bg3:#1f2436;--bg4:#262d42;
+  --txt:#eef0f8;--txt2:#8b91a8;--txt3:#555d7a;
+  --green:#22c55e;--blue:#3b82f6;--yellow:#f59e0b;
+  --grad:linear-gradient(135deg,#e8175d,#ff6b35);
+  --grad2:linear-gradient(135deg,#3b82f6,#8b5cf6);
+  --shadow:0 8px 32px rgba(0,0,0,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt)}
+#root{width:100%;height:100vh;position:relative;overflow:hidden;max-width:480px;margin:0 auto}
+
+/* SPLASH */
+#splash{position:absolute;inset:0;z-index:9000;background:#000;display:flex;flex-direction:column}
+.splash-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,#1a4a1a 0%,#0a1a0a 50%,#000 100%)}
+.splash-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.particle{position:absolute;border-radius:50%;animation:particleFloat linear infinite;opacity:0}
+@keyframes particleFloat{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:0.6}90%{opacity:0.3}100%{transform:translateY(-20vh) scale(1.5);opacity:0}}
+.splash-content{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px}
+.splash-ad-tag{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:5px 14px;font-size:10px;font-weight:600;color:rgba(255,255,255,0.7);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.bottle-container{position:relative;width:120px;height:260px;margin-bottom:20px;animation:bottleFloat2 4s ease-in-out infinite}
+@keyframes bottleFloat2{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+.glow-ring{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);width:80px;height:20px;background:radial-gradient(ellipse,rgba(46,204,113,0.4) 0%,transparent 70%);animation:glowPulse 2s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:0.5;transform:translateX(-50%) scaleX(1)}50%{opacity:1;transform:translateX(-50%) scaleX(1.3)}}
+.ad-circle{width:160px;height:160px;border-radius:50%;margin-top:-10px;background:radial-gradient(ellipse at 40% 30%,#2a6e2a,#0d3d0d);border:3px solid #3aac3a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 0 50px rgba(58,172,58,0.3),inset 0 0 20px rgba(0,0,0,0.3)}
+.ad-circle h2{font-family:'Nunito',sans-serif;font-size:17px;font-weight:900;color:#fff;text-align:center;line-height:1.2}
+.ad-circle p{font-size:11px;color:rgba(255,255,255,0.7);text-align:center}
+.ad-circle .adls{font-size:10px;font-weight:700;color:#a8e063;margin-top:6px;letter-spacing:1px}
+.splash-foot{position:relative;z-index:2;padding:16px 24px 40px;display:flex;flex-direction:column;gap:10px}
+.enter-btn{background:var(--grad);color:#fff;border:none;padding:15px;border-radius:16px;font-size:15px;font-weight:700;font-family:'Poppins',sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(232,23,93,0.4);display:flex;align-items:center;justify-content:center;gap:10px;transition:transform 0.15s}
+.enter-btn:active{transform:scale(0.97)}
+.skip-row{display:flex;align-items:center;justify-content:space-between}
+.skip-btn{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);padding:8px 18px;border-radius:30px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif}
+.cring-wrap{display:flex;align-items:center;gap:6px;font-size:10px;color:rgba(255,255,255,0.4)}
+.cring{width:32px;height:32px;position:relative}
+.cring svg{transform:rotate(-90deg)}
+.cring-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+
+/* MAIN APP */
+#mainApp{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden}
+.app-hdr{background:var(--grad);padding:14px 16px 14px;flex-shrink:0;box-shadow:0 4px 24px rgba(232,23,93,0.25)}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.hdr-logo{display:flex;align-items:center;gap:10px}
+.hdr-logo-box{width:36px;height:36px;background:rgba(255,255,255,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.hdr-logo-txt{font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;color:#fff;line-height:1.1}
+.hdr-logo-txt span{font-size:9px;font-weight:500;opacity:0.8;display:block;letter-spacing:0.5px}
+.hdr-right{display:flex;gap:8px;align-items:center}
+.hdr-loc{background:rgba(0,0,0,0.2);border:none;color:#fff;padding:7px 12px;border-radius:20px;font-size:11px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;display:flex;align-items:center;gap:5px}
+.hdr-admin-btn{background:rgba(255,255,255,0.2);border:none;color:#fff;width:32px;height:32px;border-radius:10px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.search-wrap{background:rgba(255,255,255,0.95);border-radius:12px;display:flex;align-items:center;gap:8px;padding:10px 14px;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+.search-wrap input{flex:1;border:none;background:transparent;font-size:13px;font-family:'Poppins',sans-serif;color:#333;outline:none}
+.search-wrap input::placeholder{color:#bbb}
+.tabs{display:flex;gap:6px;padding:12px 16px;background:var(--bg);border-bottom:1px solid rgba(255,255,255,0.05);flex-shrink:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:7px 16px;border-radius:20px;border:1.5px solid rgba(255,255,255,0.08);background:transparent;color:var(--txt2);font-size:12px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;white-space:nowrap;transition:all 0.2s}
+.tab.on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 3px 12px rgba(232,23,93,0.3)}
+.scroll-area{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:80px}
+.scroll-area::-webkit-scrollbar{display:none}
+.sec{padding:16px 16px 0}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sec-title{font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;color:var(--txt)}
+.sec-all{font-size:11px;color:var(--p);font-weight:600;cursor:pointer}
+.mkt-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.mkt-row::-webkit-scrollbar{display:none}
+.mkt-chip{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+.mkt-avatar{width:58px;height:58px;border-radius:50%;background:var(--bg3);border:2.5px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform 0.15s;padding:6px}
+.mkt-avatar:active{transform:scale(0.9)}
+.mkt-avatar.sel{border-color:var(--p);box-shadow:0 0 0 2px rgba(232,23,93,0.3)}
+.mkt-avatar img{width:100%;height:100%;object-fit:contain}
+.mkt-name{font-size:9px;font-weight:600;color:var(--txt2);text-align:center}
+.mkt-chip.sel .mkt-name{color:var(--p)}
+.card-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.card-row::-webkit-scrollbar{display:none}
+.bc{flex-shrink:0;width:148px;background:var(--bg2);border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid rgba(255,255,255,0.06);transition:transform 0.15s;position:relative}
+.bc:active{transform:scale(0.96)}
+.bc-img{width:100%;height:170px;position:relative;background:var(--bg3);display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden}
+.bc-img > img.cover{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.bc-logo-big{width:65%;max-height:55%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.6))}
+.bc-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.05) 0%,rgba(0,0,0,0.5) 100%)}
+.badge{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:6px;font-size:9px;font-weight:700;letter-spacing:0.5px;z-index:2}
+.b-new{background:#e8175d;color:#fff}.b-tip{background:#3b82f6;color:#fff}.b-hot{background:#f59e0b;color:#000}.b-auto{background:#22c55e;color:#000}
+.fav-btn{position:absolute;top:8px;right:8px;z-index:2;width:28px;height:28px;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);border-radius:50%;border:none;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.fav-btn.on{background:rgba(232,23,93,0.8)}
+.bc-info{padding:9px 10px 10px}
+.bc-mkt{font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;color:var(--txt)}
+.bc-meta{font-size:10px;color:var(--txt2);margin-top:2px;display:flex;align-items:center;gap:5px}
+.dot{width:2px;height:2px;border-radius:50%;background:var(--txt3)}
+.ad-banner{margin:16px;border-radius:16px;overflow:hidden;padding:14px 16px;display:flex;align-items:center;gap:14px;border-width:1px;border-style:solid;position:relative}
+.ad-tag{position:absolute;top:7px;right:10px;font-size:8px;color:rgba(255,255,255,0.3);letter-spacing:1px;text-transform:uppercase}
+.ad-info{flex:1}
+.ad-title{font-size:13px;font-weight:700;line-height:1.3}
+.ad-sub{font-size:10px;color:rgba(255,255,255,0.5);margin-top:3px}
+.ad-cta{border-radius:20px;padding:5px 12px;font-size:10px;font-weight:600;margin-top:8px;display:inline-block;cursor:pointer;border-width:1px;border-style:solid}
+.ad-visual{font-size:44px;flex-shrink:0}
+
+/* DETAIL VIEW */
+#detailView{position:absolute;inset:0;background:var(--bg);z-index:500;display:none;flex-direction:column;transform:translateX(100%);transition:transform 0.3s ease}
+#detailView.open{display:flex;transform:translateX(0)}
+.dv-hdr{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,0.08);flex-shrink:0}
+.back-btn{width:36px;height:36px;background:var(--bg3);border:none;color:var(--txt);border-radius:10px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dv-hdr-logo{width:36px;height:36px;object-fit:contain}
+.dv-hdr-info{flex:1}
+.dv-hdr-name{font-family:'Nunito',sans-serif;font-weight:800;font-size:15px}
+.dv-hdr-sub{font-size:11px;color:var(--txt2)}
+.dv-scroll{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:20px}
+.dv-scroll::-webkit-scrollbar{display:none}
+.dv-main-img{width:100%;background:var(--bg2);min-height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.dv-main-img img{width:100%;object-fit:contain;max-height:380px}
+.dv-main-placeholder{display:flex;flex-direction:column;align-items:center;gap:12px;padding:40px;opacity:0.5}
+.dv-info-box{margin:14px 16px;background:var(--bg2);border-radius:14px;padding:14px;border:1px solid rgba(255,255,255,0.06)}
+.dv-info-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.dv-info-row:last-child{border:none}
+.dv-info-lbl{font-size:11px;color:var(--txt2)}
+.dv-info-val{font-size:12px;font-weight:600;color:var(--txt)}
+.detail-ad{margin:0 16px 14px;background:var(--bg3);border-radius:14px;padding:12px;border:1px solid rgba(255,255,255,0.06);text-align:center;position:relative}
+.detail-ad-tag{position:absolute;top:6px;right:10px;font-size:8px;color:var(--txt3);letter-spacing:1px;text-transform:uppercase}
+.detail-ad-content{font-size:12px;color:var(--txt2);padding:8px 0 4px}
+.pages-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 16px}
+.page-thumb{background:var(--bg3);border-radius:10px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;border:1px solid rgba(255,255,255,0.06);overflow:hidden;position:relative}
+.page-thumb img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.page-num{position:absolute;bottom:6px;right:8px;font-size:9px;color:rgba(255,255,255,0.5);background:rgba(0,0,0,0.5);border-radius:4px;padding:2px 5px}
+
+/* ADMIN PANEL */
+#adminPanel{position:absolute;inset:0;background:var(--bg);z-index:8000;display:none;flex-direction:column}
+.admin-hdr{background:var(--grad2);padding:14px 16px;flex-shrink:0;display:flex;align-items:center;gap:12px;box-shadow:0 4px 20px rgba(59,130,246,0.3)}
+.admin-hdr-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:16px;color:#fff;flex:1}
+.admin-close{background:rgba(255,255,255,0.2);border:none;color:#fff;width:32px;height:32px;border-radius:8px;font-size:16px;cursor:pointer}
+.admin-tabs{display:flex;background:var(--bg2);border-bottom:1px solid rgba(255,255,255,0.07);flex-shrink:0;overflow-x:auto;scrollbar-width:none}
+.admin-tabs::-webkit-scrollbar{display:none}
+.a-tab{flex-shrink:0;padding:11px 14px;text-align:center;font-size:11px;font-weight:600;color:var(--txt2);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap}
+.a-tab.on{color:var(--blue);border-color:var(--blue)}
+.admin-scroll{flex:1;overflow-y:auto;scrollbar-width:none;padding:16px;padding-bottom:40px}
+.admin-scroll::-webkit-scrollbar{display:none}
+.a-panel{display:none}
+.a-panel.on{display:block}
+.form-group{margin-bottom:14px}
+.form-label{font-size:11px;font-weight:600;color:var(--txt2);margin-bottom:6px;display:block;letter-spacing:0.5px;text-transform:uppercase}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--bg3);border:1.5px solid rgba(255,255,255,0.08);border-radius:10px;padding:11px 14px;font-size:13px;font-family:'Poppins',sans-serif;color:var(--txt);outline:none;transition:border-color 0.2s}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--blue)}
+.form-select option{background:var(--bg3)}
+.form-textarea{resize:none;height:80px}
+.upload-zone{border:2px dashed rgba(59,130,246,0.3);background:rgba(59,130,246,0.05);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:all 0.2s}
+.upload-zone:hover{border-color:var(--blue);background:rgba(59,130,246,0.1)}
+.btn-primary{background:var(--grad);color:#fff;border:none;padding:13px;width:100%;border-radius:12px;font-size:14px;font-weight:700;font-family:'Poppins',sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(232,23,93,0.3);display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity 0.2s;margin-top:4px}
+.btn-primary:active{opacity:0.8}
+.btn-blue{background:var(--grad2);box-shadow:0 4px 16px rgba(59,130,246,0.3)}
+.btn-green{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 4px 16px rgba(34,197,94,0.3)}
+.btn-sm{padding:8px 14px;width:auto;border-radius:8px;font-size:12px;margin-top:0}
+.mkt-row-admin{background:var(--bg3);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,0.06)}
+.mkt-logo-sm{width:40px;height:40px;object-fit:contain;border-radius:8px;background:var(--bg4);padding:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.mkt-logo-sm img{width:100%;height:100%;object-fit:contain}
+.mkt-row-info{flex:1;min-width:0}
+.mkt-row-name{font-weight:700;font-size:13px}
+.mkt-row-url{font-size:10px;color:var(--txt2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icon-btn{background:var(--bg4);border:none;color:var(--txt2);width:30px;height:30px;border-radius:8px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.b-row{background:var(--bg3);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,0.06)}
+.b-row-thumb{width:44px;height:52px;background:var(--bg4);border-radius:6px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px}
+.b-row-thumb img{width:100%;height:100%;object-fit:cover}
+.b-row-info{flex:1;min-width:0}
+.b-row-name{font-weight:600;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.b-row-meta{font-size:10px;color:var(--txt2);margin-top:2px}
+.status-dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:4px}
+.s-live{background:#22c55e}.s-draft{background:#f59e0b}.s-hidden{background:#ef4444}
+.ad-slot{background:var(--bg3);border-radius:12px;padding:14px;margin-bottom:12px;border:1px solid rgba(255,255,255,0.06)}
+.ad-slot-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ad-slot-name{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.ad-slot-status{font-size:10px;font-weight:600;padding:3px 8px;border-radius:6px}
+.as-active{background:rgba(34,197,94,0.15);color:#22c55e}
+.fetch-card{background:var(--bg3);border-radius:12px;padding:12px 14px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:12px}
+.fetch-logo{width:44px;height:44px;background:var(--bg4);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:4px;flex-shrink:0}
+.fetch-logo img{width:100%;height:100%;object-fit:contain}
+.fetch-info{flex:1;min-width:0}
+.fetch-name{font-weight:700;font-size:13px}
+.fetch-url{font-size:9px;color:var(--txt3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fetch-last{font-size:10px;color:var(--txt2);margin-top:2px}
+.fetch-btn{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);color:#22c55e;border-radius:8px;padding:7px 12px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:'Poppins',sans-serif;flex-shrink:0}
+.fetch-btn.loading{opacity:0.6;pointer-events:none}
+.fetch-result{font-size:10px;color:#22c55e;margin-top:6px;display:none}
+.fetch-result.show{display:block}
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat-box{background:var(--bg3);border-radius:12px;padding:14px;border:1px solid rgba(255,255,255,0.06)}
+.stat-num{font-family:'Nunito',sans-serif;font-weight:900;font-size:26px;color:var(--txt)}
+.stat-lbl{font-size:10px;color:var(--txt2);margin-top:3px}
+.stat-icon{font-size:22px;margin-bottom:4px}
+.sdiv{height:1px;background:rgba(255,255,255,0.05);margin:16px 0}
+.asec-title{font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;color:var(--txt);margin-bottom:12px}
+.img-preview{width:100%;height:110px;background:var(--bg4);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px}
+.img-preview img{max-width:100%;max-height:100%;object-fit:contain}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--bg3);border:1px solid rgba(255,255,255,0.1);border-radius:30px;padding:10px 20px;font-size:12px;font-weight:600;white-space:nowrap;z-index:9999;opacity:0;transition:all 0.3s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,0.4)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;background:rgba(15,17,23,0.97);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,0.06);display:flex;z-index:200}
+.nav-i{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px 14px;cursor:pointer}
+.nav-i-icon{font-size:20px;line-height:1}
+.nav-i-lbl{font-size:9px;font-weight:600;color:var(--txt2)}
+.nav-i.on .nav-i-lbl{color:var(--p)}
+.nav-i.on .nav-i-icon{filter:drop-shadow(0 0 6px rgba(232,23,93,0.7))}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<div id="root">
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-bg"></div>
+  <div class="splash-particles" id="particles"></div>
+  <div class="splash-content">
+    <div class="splash-ad-tag">✦ Sponsorlu İçerik</div>
+    <div class="bottle-container">
+      <svg viewBox="0 0 120 280" style="width:100%;height:100%" fill="none">
+        <rect x="44" y="25" width="32" height="18" rx="5" fill="#bb0000"/>
+        <rect x="41" y="39" width="38" height="12" rx="4" fill="#990000"/>
+        <rect x="46" y="51" width="28" height="60" rx="8" fill="#1a4d1a"/>
+        <rect x="46" y="51" width="10" height="60" rx="4" fill="rgba(255,255,255,0.08)"/>
+        <rect x="30" y="111" width="60" height="145" rx="28" fill="#1a5c1a"/>
+        <rect x="30" y="111" width="18" height="145" rx="10" fill="rgba(255,255,255,0.07)"/>
+        <rect x="34" y="160" width="52" height="72" rx="8" fill="#0a3a8a"/>
+        <circle cx="60" cy="188" r="14" fill="#cc1111"/>
+        <text x="60" y="193" text-anchor="middle" fill="white" font-size="12" font-weight="bold" font-family="serif">★</text>
+        <text x="60" y="207" text-anchor="middle" fill="white" font-size="8" font-weight="bold">Heinek</text>
+        <text x="60" y="217" text-anchor="middle" fill="white" font-size="8" font-weight="bold">0.0</text>
+        <circle cx="78" cy="130" r="2" fill="rgba(255,255,255,0.35)"/>
+        <circle cx="83" cy="155" r="1.5" fill="rgba(255,255,255,0.25)"/>
+        <circle cx="76" cy="175" r="2.5" fill="rgba(255,255,255,0.2)"/>
+      </svg>
+      <div class="glow-ring"></div>
+    </div>
+    <div class="ad-circle">
+      <h2>Harika tat.<br>Sıfır alkol.</h2>
+      <p>Şimdi yapabilirsin</p>
+      <div class="adls">Heineken 0.0 ★</div>
+    </div>
+  </div>
+  <div class="splash-foot">
+    <div class="skip-row">
+      <div class="cring-wrap">
+        <div class="cring">
+          <svg width="32" height="32" viewBox="0 0 32 32">
+            <circle cx="16" cy="16" r="12" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2.5"/>
+            <circle id="cArc" cx="16" cy="16" r="12" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="75.4" stroke-dashoffset="0" style="transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1s linear"/>
+          </svg>
+          <div class="cring-num" id="cNum">5</div>
+        </div>
+        <span>sn reklam</span>
+      </div>
+      <button class="skip-btn" onclick="enterApp()">Geç →</button>
+    </div>
+    <button class="enter-btn" onclick="enterApp()">🛒 Broşürlere Git</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainApp">
+  <div class="app-hdr">
+    <div class="hdr-top">
+      <div class="hdr-logo">
+        <div class="hdr-logo-box">🛍️</div>
+        <div class="hdr-logo-txt">Broşür<b>Market</b><span>🇹🇷 Türkiye Geneli</span></div>
+      </div>
+      <div class="hdr-right">
+        <button class="hdr-loc">📍 Şehir Seç</button>
+        <button class="hdr-admin-btn" onclick="openAdmin()" title="Yönetim Paneli">⚙️</button>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <span style="font-size:15px;color:#bbb">🔍</span>
+      <input type="text" placeholder="Market, ürün veya kampanya ara..." id="searchInput" oninput="handleSearch(this.value)">
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" onclick="switchMainTab(this,'home')">🏠 Anasayfa</button>
+    <button class="tab" onclick="switchMainTab(this,'markets')">🏪 Marketler</button>
+    <button class="tab" onclick="switchMainTab(this,'fav')">❤️ Favoriler</button>
+    <button class="tab" onclick="switchMainTab(this,'upload')">⬆️ Yükle</button>
+  </div>
+
+  <div class="scroll-area" id="scrollArea">
+    <!-- HOME -->
+    <div id="tab-home">
+      <div class="sec">
+        <div class="sec-hdr"><span class="sec-title">🏪 Marketler</span><span class="sec-all" onclick="switchMainTab(null,'markets')">Tümü ›</span></div>
+        <div class="mkt-row" id="marketChips"></div>
+      </div>
+      <!-- Ad 1: Heineken splash banner -->
+      <div class="ad-banner" style="background:linear-gradient(135deg,#0d2a0a,#1a4a1a);border-color:rgba(58,172,58,0.2);margin-top:16px">
+        <div class="ad-tag">REKLAM</div>
+        <div class="ad-info">
+          <div class="ad-title" style="color:#a8e063" id="ad1Title">Heineken 0.0</div>
+          <div class="ad-sub" id="ad1Sub">Harika tat, sıfır alkol.<br>En yakın markette bul.</div>
+          <div class="ad-cta" style="background:rgba(58,172,58,0.2);border-color:#3aac3a;color:#a8e063">Keşfet →</div>
+        </div>
+        <div class="ad-visual" id="ad1Icon">🍺</div>
+      </div>
+      <div class="sec" style="margin-top:16px">
+        <div class="sec-hdr"><span class="sec-title">🆕 Bu Haftanın Broşürleri</span><span class="sec-all">Tümü ›</span></div>
+        <div class="card-row" id="newCardsRow"></div>
+      </div>
+      <!-- Ad 2: Migros Money -->
+      <div class="ad-banner" style="background:linear-gradient(135deg,#1a0a2e,#2e1a4a);border-color:rgba(139,92,246,0.2);margin-top:16px" id="ad2Banner">
+        <div class="ad-tag">REKLAM</div>
+        <div class="ad-info">
+          <div class="ad-title" style="color:#c4b5fd" id="ad2Title">Migros Money</div>
+          <div class="ad-sub" id="ad2Sub">Her alışverişte puan kazan,<br>kampanyalardan faydalanın.</div>
+          <div class="ad-cta" style="background:rgba(139,92,246,0.2);border-color:#8b5cf6;color:#c4b5fd">Hemen Başla</div>
+        </div>
+        <div class="ad-visual" id="ad2Icon">💳</div>
+      </div>
+      <div class="sec" style="margin-top:16px">
+        <div class="sec-hdr"><span class="sec-title">⭐ Önerilen Broşürler</span><span class="sec-all">Tümü ›</span></div>
+        <div class="card-row" id="featuredCardsRow"></div>
+      </div>
+      <!-- Ad 3: Tarim Kredi -->
+      <div class="ad-banner" style="background:linear-gradient(135deg,#1a1a0a,#2a2a0a);border-color:rgba(245,158,11,0.2);margin-top:16px">
+        <div class="ad-tag">REKLAM</div>
+        <div class="ad-info">
+          <div class="ad-title" style="color:#fcd34d" id="ad4Title">Tarım Kredi Kooperatif</div>
+          <div class="ad-sub" id="ad4Sub">Çiftçiden sofraya taze ürünler.<br>Türkiye geneli 1000+ mağaza.</div>
+          <div class="ad-cta" style="background:rgba(245,158,11,0.15);border-color:#f59e0b;color:#fcd34d">Mağaza Bul</div>
+        </div>
+        <div class="ad-visual">🌾</div>
+      </div>
+      <div style="height:10px"></div>
+    </div>
+
+    <!-- MARKETS -->
+    <div id="tab-markets" style="display:none">
+      <div class="sec"><div class="sec-hdr"><span class="sec-title">Tüm Marketler</span></div></div>
+      <div id="marketListFull" style="padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:16px"></div>
+    </div>
+
+    <!-- FAV -->
+    <div id="tab-fav" style="display:none">
+      <div class="sec">
+        <div id="favEmpty" style="text-align:center;padding:60px 30px;color:var(--txt2)">
+          <div style="font-size:48px;margin-bottom:12px">💔</div>
+          <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:16px;color:var(--txt);margin-bottom:8px">Favori yok</div>
+          <div style="font-size:12px;line-height:1.6">Broşür kartlarındaki 🤍 simgesine<br>tıklayarak ekleyin</div>
+        </div>
+        <div class="card-row" id="favRow" style="display:none;flex-wrap:wrap"></div>
+      </div>
+    </div>
+
+    <!-- UPLOAD -->
+    <div id="tab-upload" style="display:none">
+      <div class="sec">
+        <div class="sec-hdr"><span class="sec-title">📤 Broşür Yükle</span></div>
+        <label for="userFileInput">
+          <div class="upload-zone">
+            <div style="font-size:32px;margin-bottom:8px">📸</div>
+            <div style="font-size:13px;font-weight:600;color:var(--txt)">Fotoğraf veya PDF Seç</div>
+            <div style="font-size:11px;color:var(--txt2);margin-top:4px">JPG, PNG, PDF desteklenir</div>
+          </div>
+        </label>
+        <input type="file" id="userFileInput" accept="image/*,application/pdf" multiple onchange="handleUserUpload(event)">
+        <div style="height:16px"></div>
+        <div id="userUploadsGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <div class="bottom-nav">
+    <div class="nav-i on" onclick="switchMainTab(null,'home',this)"><div class="nav-i-icon">🏠</div><div class="nav-i-lbl">Anasayfa</div></div>
+    <div class="nav-i" onclick="switchMainTab(null,'markets',this)"><div class="nav-i-icon">🏪</div><div class="nav-i-lbl">Marketler</div></div>
+    <div class="nav-i" onclick="switchMainTab(null,'fav',this)"><div class="nav-i-icon">❤️</div><div class="nav-i-lbl">Favoriler</div></div>
+    <div class="nav-i" onclick="switchMainTab(null,'upload',this)"><div class="nav-i-icon">⬆️</div><div class="nav-i-lbl">Yükle</div></div>
+    <div class="nav-i" onclick="openAdmin()"><div class="nav-i-icon">⚙️</div><div class="nav-i-lbl">Yönetim</div></div>
+  </div>
+
+  <!-- Detail View -->
+  <div id="detailView">
+    <div class="dv-hdr">
+      <button class="back-btn" onclick="closeDetail()">←</button>
+      <img class="dv-hdr-logo" id="dvLogo" src="">
+      <div class="dv-hdr-info"><div class="dv-hdr-name" id="dvName"></div><div class="dv-hdr-sub" id="dvSub"></div></div>
+      <button class="fav-btn" id="dvFavBtn" onclick="toggleDvFav()" style="position:relative;top:0;right:0;background:var(--bg3)">🤍</button>
+    </div>
+    <div class="dv-scroll">
+      <div class="dv-main-img" id="dvMainImg"></div>
+      <div class="detail-ad">
+        <div class="detail-ad-tag">REKLAM</div>
+        <div class="detail-ad-content" id="detailAdContent">🎯 <strong>Migros Money</strong> — Her alışverişte puan kazan! Kampanyalardan ilk sen haberdar ol.</div>
+      </div>
+      <div class="dv-info-box" id="dvInfoBox"></div>
+      <div style="padding:14px 16px 6px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800">📄 Broşür Sayfaları</div>
+      <div class="pages-grid" id="dvPages"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+  <div class="admin-hdr">
+    <div style="font-size:22px">⚙️</div>
+    <div class="admin-hdr-title">Yönetim Paneli</div>
+    <button class="admin-close" onclick="closeAdmin()">✕</button>
+  </div>
+  <div class="admin-tabs">
+    <div class="a-tab on" onclick="switchAdminTab(this,'dashboard')">📊 Panel</div>
+    <div class="a-tab" onclick="switchAdminTab(this,'brosur')">📋 Broşür</div>
+    <div class="a-tab" onclick="switchAdminTab(this,'auto')">🤖 Otomatik</div>
+    <div class="a-tab" onclick="switchAdminTab(this,'reklam')">📢 Reklam</div>
+    <div class="a-tab" onclick="switchAdminTab(this,'markets')">🏪 Market</div>
+  </div>
+  <div class="admin-scroll">
+
+    <!-- DASHBOARD -->
+    <div class="a-panel on" id="ap-dashboard">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-icon">📋</div><div class="stat-num" id="stat-brosur">6</div><div class="stat-lbl">Toplam Broşür</div></div>
+        <div class="stat-box"><div class="stat-icon">🏪</div><div class="stat-num">8</div><div class="stat-lbl">Market</div></div>
+        <div class="stat-box"><div class="stat-icon">📢</div><div class="stat-num">4</div><div class="stat-lbl">Aktif Reklam</div></div>
+        <div class="stat-box"><div class="stat-icon">❤️</div><div class="stat-num" id="stat-favs">0</div><div class="stat-lbl">Favori</div></div>
+      </div>
+      <div class="sdiv"></div>
+      <div class="asec-title">🏪 Market Broşür Durumu</div>
+      <div id="dashMktStatus"></div>
+      <div class="sdiv"></div>
+      <div class="asec-title">⚡ Hızlı İşlemler</div>
+      <button class="btn-primary btn-green" onclick="switchAdminTab(document.querySelectorAll('.a-tab')[2],'auto')">🤖 Otomatik Çek</button>
+      <div style="height:8px"></div>
+      <button class="btn-primary" onclick="switchAdminTab(document.querySelectorAll('.a-tab')[1],'brosur')">➕ Yeni Broşür Ekle</button>
+    </div>
+
+    <!-- BROSUR -->
+    <div class="a-panel" id="ap-brosur">
+      <div class="asec-title">➕ Yeni Broşür Ekle</div>
+      <div class="form-group"><label class="form-label">Market</label><select class="form-select" id="bMarket"></select></div>
+      <div class="form-group"><label class="form-label">Broşür Başlığı</label><input class="form-input" id="bTitle" placeholder="Örn: Nisan Fırsatları"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="form-group"><label class="form-label">Geçerlilik (Gün)</label><input class="form-input" id="bDays" type="number" value="7"></div>
+        <div class="form-group"><label class="form-label">Sayfa Sayısı</label><input class="form-input" id="bPages" type="number" value="16"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Kapak Görseli</label>
+        <div class="img-preview" id="bImgPreview"><span style="font-size:28px;color:var(--txt3)">🖼️</span></div>
+        <label for="bImgInput"><div class="upload-zone" style="padding:12px"><div style="font-size:18px;margin-bottom:4px">📷</div><div style="font-size:12px;font-weight:600;color:var(--txt)">Kapak fotoğrafı seç</div></div></label>
+        <input type="file" id="bImgInput" accept="image/*" onchange="previewImg(this,'bImgPreview','bImgData')">
+        <input type="hidden" id="bImgData">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="form-group"><label class="form-label">Rozet</label><select class="form-select" id="bBadge"><option value="new">🆕 Yeni</option><option value="tip">⭐ Tavsiye</option><option value="hot">🔥 Sıcak</option><option value="auto">🤖 Otomatik</option></select></div>
+        <div class="form-group"><label class="form-label">Durum</label><select class="form-select" id="bStatus"><option value="live">✅ Yayında</option><option value="draft">⏳ Taslak</option><option value="hidden">🚫 Gizli</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Broşür Kaynak URL (opsiyonel)</label><input class="form-input" id="bUrl" placeholder="https://..."></div>
+      <button class="btn-primary" onclick="addBrosur()">➕ Broşür Ekle</button>
+      <div class="sdiv"></div>
+      <div class="asec-title">📋 Mevcut Broşürler (<span id="brosurCount">0</span>)</div>
+      <div id="brosurAdminList"></div>
+    </div>
+
+    <!-- AUTO FETCH -->
+    <div class="a-panel" id="ap-auto">
+      <div style="background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:11px;color:var(--txt2);line-height:1.7">
+        <strong style="color:#22c55e;font-size:12px">ℹ️ Otomatik Çekme</strong><br>
+        Her marketin resmi broşür sayfasına bağlantı sağlanır. "Çek" butonu ile güncel broşür sayfasını açabilir, yeni broşürü bulup Broşür Ekle paneline aktarabilirsiniz. Tam sunucu taraflı otomatik çekim için backend proxy entegrasyonu gerekmektedir.
+      </div>
+      <div class="asec-title">🔄 Market Broşür Kaynakları</div>
+      <div id="autoFetchList"></div>
+      <div style="height:12px"></div>
+      <button class="btn-primary btn-green" onclick="fetchAll()">🤖 Tümünü Kontrol Et</button>
+    </div>
+
+    <!-- REKLAM -->
+    <div class="a-panel" id="ap-reklam">
+      <div class="asec-title">📢 Reklam Alanları Yönetimi</div>
+
+      <div class="ad-slot">
+        <div class="ad-slot-hdr"><div class="ad-slot-name">💥 Açılış Reklamı (Splash)<span class="ad-slot-status as-active">Aktif</span></div></div>
+        <div class="form-group"><label class="form-label">Başlık</label><input class="form-input" id="aad1Title" value="Heineken 0.0"></div>
+        <div class="form-group"><label class="form-label">Alt Metin</label><input class="form-input" id="aad1Sub" value="Harika tat, sıfır alkol. Şimdi yapabilirsin."></div>
+        <div class="form-group"><label class="form-label">Süre (saniye)</label><input class="form-input" type="number" id="aad1Dur" value="5"></div>
+        <button class="btn-primary btn-sm" onclick="saveAd('splash')">💾 Kaydet</button>
+      </div>
+
+      <div class="ad-slot">
+        <div class="ad-slot-hdr"><div class="ad-slot-name">📌 Anasayfa Banner 1<span class="ad-slot-status as-active">Aktif</span></div></div>
+        <div class="form-group"><label class="form-label">Başlık</label><input class="form-input" id="aad2Title" value="Heineken 0.0"></div>
+        <div class="form-group"><label class="form-label">Açıklama</label><textarea class="form-textarea" id="aad2Sub">Harika tat, sıfır alkol. En yakın markette bul.</textarea></div>
+        <div class="form-group"><label class="form-label">Emoji</label><input class="form-input" id="aad2Icon" value="🍺" style="max-width:80px"></div>
+        <button class="btn-primary btn-sm" onclick="saveAd('banner1')">💾 Kaydet</button>
+      </div>
+
+      <div class="ad-slot">
+        <div class="ad-slot-hdr"><div class="ad-slot-name">💜 Anasayfa Banner 2<span class="ad-slot-status as-active">Aktif</span></div></div>
+        <div class="form-group"><label class="form-label">Başlık</label><input class="form-input" id="aad3Title" value="Migros Money"></div>
+        <div class="form-group"><label class="form-label">Açıklama</label><textarea class="form-textarea" id="aad3Sub">Her alışverişte puan kazan, kampanyalardan faydalanın.</textarea></div>
+        <div class="form-group"><label class="form-label">Emoji</label><input class="form-input" id="aad3Icon" value="💳" style="max-width:80px"></div>
+        <button class="btn-primary btn-sm" onclick="saveAd('banner2')">💾 Kaydet</button>
+      </div>
+
+      <div class="ad-slot">
+        <div class="ad-slot-hdr"><div class="ad-slot-name">📄 Broşür İçi Reklam<span class="ad-slot-status as-active">Aktif</span></div></div>
+        <div class="form-group"><label class="form-label">İçerik (HTML destekler)</label><textarea class="form-textarea" id="aad4Content">🎯 &lt;strong&gt;Migros Money&lt;/strong&gt; — Her alışverişte puan kazan!</textarea></div>
+        <button class="btn-primary btn-sm" onclick="saveAd('detail')">💾 Kaydet</button>
+      </div>
+
+      <div class="ad-slot">
+        <div class="ad-slot-hdr"><div class="ad-slot-name">🌾 Anasayfa Banner 3<span class="ad-slot-status as-active">Aktif</span></div></div>
+        <div class="form-group"><label class="form-label">Başlık</label><input class="form-input" id="aad5Title" value="Tarım Kredi Kooperatif"></div>
+        <div class="form-group"><label class="form-label">Açıklama</label><textarea class="form-textarea" id="aad5Sub">Çiftçiden sofraya taze ürünler. Türkiye geneli 1000+ mağaza.</textarea></div>
+        <button class="btn-primary btn-sm" onclick="saveAd('banner3')">💾 Kaydet</button>
+      </div>
+    </div>
+
+    <!-- MARKETS -->
+    <div class="a-panel" id="ap-markets">
+      <div class="asec-title">🏪 Market Listesi ve Broşür Kaynakları</div>
+      <div id="adminMarketList"></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+// ── DATA ──
+const MARKETS = [
+  {id:'a101',name:'A101',color:'#e8175d',bg:'#1f0a12',
+   logo:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/A101_Logo.svg/400px-A101_Logo.svg.png',
+   fb:'🔴',url:'https://www.a101.com.tr/brosurler/',desc:'Her gün yeni fırsatlar'},
+  {id:'bim',name:'BİM',color:'#f59e0b',bg:'#1f1a0a',
+   logo:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/BIM_logo.svg/400px-BIM_logo.svg.png',
+   fb:'🟡',url:'https://www.bim.com.tr/categories/bim-aktuel-urunler.aspx',desc:'Aktüel ürünler her hafta'},
+  {id:'sok',name:'ŞOK',color:'#3b82f6',bg:'#0a0f1f',
+   logo:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/%C5%9Eok_market_logo.svg/400px-%C5%9Eok_market_logo.svg.png',
+   fb:'🔵',url:'https://www.sokmarket.com.tr/kampanyalar',desc:'Haftalık kampanyalar'},
+  {id:'tarimkredi',name:'Tarım Kredi',color:'#22c55e',bg:'#0a1f0f',
+   logo:'https://www.tarimkredikoop.com.tr/Content/images/logo.png',
+   fb:'🌾',url:'https://www.tarimkredikoop.com.tr/kampanyalar',desc:'Çiftçiden sofraya'},
+  {id:'migros',name:'Migros',color:'#f97316',bg:'#1f100a',
+   logo:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Migros_logo.svg/400px-Migros_logo.svg.png',
+   fb:'🟠',url:'https://www.migros.com.tr/brosurler',desc:'Online ve mağazada'},
+  {id:'carrefour',name:'CarrefourSA',color:'#1d4ed8',bg:'#0a0f1f',
+   logo:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Carrefour_SA.svg/400px-Carrefour_SA.svg.png',
+   fb:'🔵',url:'https://www.carrefoursa.com/tr/kampanya-ve-promosyonlar',desc:'Büyük indirimler'},
+  {id:'ancakgross',name:'Ancak Gross',color:'#8b5cf6',bg:'#100a1f',
+   logo:'',fb:'🟣',url:'https://www.ancakgross.com.tr',desc:'Toptan alışveriş'},
+  {id:'ozdilek',name:'Özdilek',color:'#ec4899',bg:'#1f0a18',
+   logo:'',fb:'🌸',url:'https://www.ozdilek.com.tr/kampanyalar',desc:'Moda ve yaşam'},
+];
+
+let brosurler = [
+  {id:1,marketId:'a101',title:'Nisan Fırsatları',days:3,pages:24,badge:'new',status:'live',img:'',url:'',addedAt:'17.04.2025'},
+  {id:2,marketId:'bim',title:'Perşembe Aktüeli',days:2,pages:16,badge:'new',status:'live',img:'',url:'',addedAt:'17.04.2025'},
+  {id:3,marketId:'sok',title:'Hafta Sonu Kampanyası',days:5,pages:20,badge:'hot',status:'live',img:'',url:'',addedAt:'16.04.2025'},
+  {id:4,marketId:'migros',title:'Online Fırsatlar',days:7,pages:32,badge:'tip',status:'live',img:'',url:'',addedAt:'15.04.2025'},
+  {id:5,marketId:'carrefour',title:'İlkbahar Broşürü',days:6,pages:28,badge:'tip',status:'live',img:'',url:'',addedAt:'14.04.2025'},
+  {id:6,marketId:'tarimkredi',title:'Haftanın Teklifleri',days:4,pages:18,badge:'auto',status:'live',img:'',url:'',addedAt:'15.04.2025'},
+];
+let favIds = new Set();
+let userUploads = [];
+let nextId = 20;
+let currentDetail = null;
+
+// ── SPLASH ──
+let sc = 5;
+const arc = document.getElementById('cArc');
+const cNum = document.getElementById('cNum');
+const C = 75.4;
+function tickSplash(){
+  arc.style.strokeDashoffset = C*(1-sc/5);
+  cNum.textContent = sc;
+  sc--;
+}
+tickSplash();
+const splashTimer = setInterval(tickSplash, 1000);
+setTimeout(enterApp, 6200);
+
+(function(){
+  const c = document.getElementById('particles');
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');p.className='particle';
+    const s=Math.random()*6+3;
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;background:rgba(${Math.random()>.5?'168,224,99':'255,255,255'},${Math.random()*.4+.1});animation-duration:${Math.random()*8+6}s;animation-delay:${Math.random()*5}s`;
+    c.appendChild(p);
+  }
+})();
+
+function enterApp(){
+  clearInterval(splashTimer);
+  const sp=document.getElementById('splash');
+  sp.style.transition='opacity .5s,transform .5s';
+  sp.style.opacity='0';sp.style.transform='scale(.95)';
+  setTimeout(()=>{sp.style.display='none';initApp();},500);
+}
+
+// ── INIT ──
+function initApp(){
+  const app=document.getElementById('mainApp');app.style.display='flex';
+  renderMarketChips();renderCards();renderMarketListFull();
+}
+function getMkt(id){return MARKETS.find(m=>m.id===id)||{name:'?',fb:'❓',color:'#888',bg:'#111',logo:'',url:''}}
+
+function logoEl(m,cls=''){
+  return m.logo
+    ? `<img src="${m.logo}" class="${cls}" alt="${m.name}" onerror="this.outerHTML='<span style=font-size:22px>${m.fb}</span>'">`
+    : `<span style="font-size:22px">${m.fb}</span>`;
+}
+
+// ── MARKET CHIPS ──
+function renderMarketChips(){
+  document.getElementById('marketChips').innerHTML=MARKETS.map(m=>`
+    <div class="mkt-chip" onclick="filterByMarket('${m.id}',this)">
+      <div class="mkt-avatar">${logoEl(m)}</div>
+      <span class="mkt-name">${m.name}</span>
+    </div>`).join('');
+}
+
+function filterByMarket(id,el){
+  document.querySelectorAll('.mkt-chip').forEach(c=>c.classList.remove('sel'));
+  document.querySelectorAll('.mkt-avatar').forEach(a=>a.classList.remove('sel'));
+  if(el){el.classList.add('sel');el.querySelector('.mkt-avatar').classList.add('sel');}
+  const f=brosurler.filter(b=>b.status==='live'&&(id==='all'||b.marketId===id));
+  renderCardSet('newCardsRow',f.slice(0,6));
+}
+
+// ── CARDS ──
+function renderCards(){
+  const live=brosurler.filter(b=>b.status==='live');
+  renderCardSet('newCardsRow',live.slice(0,6));
+  renderCardSet('featuredCardsRow',[...live].reverse().slice(0,6));
+}
+
+function renderCardSet(elId,list){
+  const el=document.getElementById(elId);if(!el)return;
+  const bMap={new:'b-new YENİ',tip:'b-tip TAVSİYE',hot:'b-hot SICAK',auto:'b-auto OTOMATİK'};
+  el.innerHTML=list.map(b=>{
+    const m=getMkt(b.marketId);
+    const [bc,bl]=(bMap[b.badge]||'b-new YENİ').split(' ');
+    const isFav=favIds.has(b.id);
+    return `<div class="bc" onclick="openDetail(${b.id})">
+      <div class="bc-img" style="background:${m.bg}">
+        ${b.img?`<img class="cover" src="${b.img}" alt="">`:''}
+        ${logoEl(m,'bc-logo-big')}
+        <div class="bc-overlay"></div>
+        <span class="badge ${bc}">${bl}</span>
+        <button class="fav-btn ${isFav?'on':''}" onclick="toggleFav(event,${b.id})">${isFav?'❤️':'🤍'}</button>
+      </div>
+      <div class="bc-info">
+        <div class="bc-mkt">${m.name}</div>
+        <div class="bc-meta">${b.days} gün kaldı<div class="dot"></div>${b.pages} sf</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderMarketListFull(){
+  document.getElementById('marketListFull').innerHTML=MARKETS.map(m=>{
+    const cnt=brosurler.filter(b=>b.marketId===m.id&&b.status==='live').length;
+    return `<div onclick="filterByMarket('${m.id}',null);switchMainTab(null,'home')" style="background:var(--bg2);border-radius:14px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;border:1px solid rgba(255,255,255,0.06)">
+      <div style="width:56px;height:56px;background:${m.bg};border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px">${logoEl(m)}</div>
+      <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;text-align:center">${m.name}</div>
+      <div style="font-size:10px;color:var(--txt2);background:var(--bg3);padding:3px 10px;border-radius:10px">${cnt} broşür</div>
+    </div>`;
+  }).join('');
+}
+
+// ── SEARCH ──
+function handleSearch(q){
+  if(!q.trim()){renderCards();return;}
+  const r=brosurler.filter(b=>{const m=getMkt(b.marketId);return(m.name.toLowerCase().includes(q.toLowerCase())||b.title.toLowerCase().includes(q.toLowerCase()))&&b.status==='live';});
+  renderCardSet('newCardsRow',r);
+}
+
+// ── DETAIL ──
+function openDetail(id){
+  const b=brosurler.find(x=>x.id===id);if(!b)return;
+  const m=getMkt(b.marketId);currentDetail=b;
+  document.getElementById('dvName').textContent=m.name+' — '+b.title;
+  document.getElementById('dvSub').textContent=b.days+' gün kaldı • '+b.pages+' sayfa';
+  const li=document.getElementById('dvLogo');
+  if(m.logo){li.src=m.logo;li.style.display='block';}else{li.style.display='none';}
+  const dfb=document.getElementById('dvFavBtn');
+  dfb.textContent=favIds.has(b.id)?'❤️':'🤍';
+  dfb.className='fav-btn '+(favIds.has(b.id)?'on':'');
+  dfb.style.cssText='position:relative;top:0;right:0;background:var(--bg3)';
+  const mi=document.getElementById('dvMainImg');
+  mi.innerHTML=b.img?`<img src="${b.img}" alt="">`:`<div class="dv-main-placeholder"><span style="font-size:60px">${m.fb}</span><div style="font-size:13px;color:var(--txt2)">${b.title}</div></div>`;
+  document.getElementById('dvInfoBox').innerHTML=`
+    <div class="dv-info-row"><span class="dv-info-lbl">Market</span><span class="dv-info-val">${m.name}</span></div>
+    <div class="dv-info-row"><span class="dv-info-lbl">Başlık</span><span class="dv-info-val">${b.title}</span></div>
+    <div class="dv-info-row"><span class="dv-info-lbl">Kalan Süre</span><span class="dv-info-val">${b.days} gün</span></div>
+    <div class="dv-info-row"><span class="dv-info-lbl">Sayfa Sayısı</span><span class="dv-info-val">${b.pages}</span></div>
+    <div class="dv-info-row"><span class="dv-info-lbl">Ekleme Tarihi</span><span class="dv-info-val">${b.addedAt}</span></div>
+    <div class="dv-info-row"><span class="dv-info-lbl">Kaynak</span><span class="dv-info-val" style="color:var(--blue);cursor:pointer" onclick="window.open('${b.url||m.url}','_blank')">${b.url?'Özel URL':'Resmi Site ↗'}</span></div>
+    <div class="dv-info-row"><span class="dv-info-lbl">Durum</span><span class="dv-info-val" style="color:var(--green)">✅ Yayında</span></div>`;
+  document.getElementById('dvPages').innerHTML=Array.from({length:Math.min(b.pages,8)},(_,i)=>`
+    <div class="page-thumb">
+      <span style="font-size:20px;position:relative;z-index:1">${m.fb}</span>
+      <span class="page-num">${i+1}/${b.pages}</span>
+    </div>`).join('');
+  const dv=document.getElementById('detailView');dv.style.display='flex';setTimeout(()=>dv.classList.add('open'),10);
+}
+function closeDetail(){const dv=document.getElementById('detailView');dv.classList.remove('open');setTimeout(()=>{dv.style.display='none';},300);}
+function toggleDvFav(){if(!currentDetail)return;toggleFavById(currentDetail.id);renderCards();renderFavTab();updateStats();const b=document.getElementById('dvFavBtn');b.textContent=favIds.has(currentDetail.id)?'❤️':'🤍';b.className='fav-btn '+(favIds.has(currentDetail.id)?'on':'');b.style.cssText='position:relative;top:0;right:0;background:var(--bg3)';}
+
+// ── FAV ──
+function toggleFav(e,id){e.stopPropagation();toggleFavById(id);renderCards();renderFavTab();updateStats();}
+function toggleFavById(id){if(favIds.has(id))favIds.delete(id);else favIds.add(id);}
+function renderFavTab(){
+  const list=brosurler.filter(b=>favIds.has(b.id));
+  document.getElementById('favEmpty').style.display=list.length?'none':'block';
+  const r=document.getElementById('favRow');
+  if(list.length){r.style.display='flex';renderCardSet('favRow',list);}else{r.style.display='none';}
+}
+
+// ── TABS ──
+function switchMainTab(btn,id,navItem){
+  ['home','markets','fav','upload'].forEach(t=>{const el=document.getElementById('tab-'+t);if(el)el.style.display='none';});
+  const t=document.getElementById('tab-'+id);if(t)t.style.display='block';
+  if(id==='fav')renderFavTab();
+  if(btn){document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+  if(navItem){document.querySelectorAll('.nav-i').forEach(n=>n.classList.remove('on'));navItem.classList.add('on');}
+}
+
+// ── ADMIN ──
+function openAdmin(){
+  document.getElementById('adminPanel').style.display='flex';
+  populateMktSelect();renderBrosurAdminList();renderAutoFetchList();renderAdminMktList();renderDashboard();updateStats();
+}
+function closeAdmin(){document.getElementById('adminPanel').style.display='none';}
+
+function switchAdminTab(btn,id){
+  document.querySelectorAll('.a-panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.a-tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('ap-'+id).classList.add('on');
+  if(btn)btn.classList.add('on');
+}
+
+function populateMktSelect(){
+  document.getElementById('bMarket').innerHTML=MARKETS.map(m=>`<option value="${m.id}">${m.fb} ${m.name}</option>`).join('');
+}
+
+function addBrosur(){
+  const mId=document.getElementById('bMarket').value;
+  const title=document.getElementById('bTitle').value.trim()||'Yeni Broşür';
+  const days=parseInt(document.getElementById('bDays').value)||7;
+  const pages=parseInt(document.getElementById('bPages').value)||16;
+  const badge=document.getElementById('bBadge').value;
+  const status=document.getElementById('bStatus').value;
+  const img=document.getElementById('bImgData').value;
+  const url=document.getElementById('bUrl').value.trim();
+  const d=new Date();const ds=`${d.getDate().toString().padStart(2,'0')}.${(d.getMonth()+1).toString().padStart(2,'0')}.${d.getFullYear()}`;
+  brosurler.unshift({id:nextId++,marketId:mId,title,days,pages,badge,status,img,url,addedAt:ds});
+  renderBrosurAdminList();renderCards();renderMarketListFull();updateStats();
+  showToast('✅ Broşür eklendi!');
+  document.getElementById('bTitle').value='';
+  document.getElementById('bImgData').value='';
+  document.getElementById('bUrl').value='';
+  document.getElementById('bImgPreview').innerHTML='<span style="font-size:28px;color:var(--txt3)">🖼️</span>';
+}
+
+function deleteBrosur(id){
+  brosurler=brosurler.filter(b=>b.id!==id);
+  favIds.delete(id);
+  renderBrosurAdminList();renderCards();updateStats();showToast('🗑️ Broşür silindi');
+}
+
+function toggleBrosurStatus(id){
+  const b=brosurler.find(x=>x.id===id);if(!b)return;
+  const c={live:'draft',draft:'hidden',hidden:'live'};b.status=c[b.status]||'live';
+  renderBrosurAdminList();renderCards();showToast('🔄 Durum: '+b.status);
+}
+
+function renderBrosurAdminList(){
+  const el=document.getElementById('brosurAdminList');
+  const cnt=document.getElementById('brosurCount');if(cnt)cnt.textContent=brosurler.length;
+  const sMap={live:'s-live Yayında',draft:'s-draft Taslak',hidden:'s-hidden Gizli'};
+  el.innerHTML=brosurler.map(b=>{
+    const m=getMkt(b.marketId);const[sc,sl]=(sMap[b.status]||'s-live Yayında').split(' ');
+    return `<div class="b-row">
+      <div class="b-row-thumb">${b.img?`<img src="${b.img}" alt="">`:(m.fb)}</div>
+      <div class="b-row-info">
+        <div class="b-row-name">${m.name} — ${b.title}</div>
+        <div class="b-row-meta"><span class="status-dot ${sc}"></span>${sl} • ${b.days}g • ${b.pages}sf</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="icon-btn" onclick="toggleBrosurStatus(${b.id})">⚡</button>
+        <button class="icon-btn" style="color:#ef4444" onclick="deleteBrosur(${b.id})">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderAutoFetchList(){
+  document.getElementById('autoFetchList').innerHTML=MARKETS.map(m=>`
+    <div class="fetch-card">
+      <div class="fetch-logo">${logoEl(m)}</div>
+      <div class="fetch-info">
+        <div class="fetch-name">${m.name}</div>
+        <div class="fetch-url">${m.url}</div>
+        <div class="fetch-last" id="fl-${m.id}">Son kontrol: —</div>
+        <div class="fetch-result" id="fr-${m.id}"></div>
+      </div>
+      <button class="fetch-btn" id="fb-${m.id}" onclick="fetchMarket('${m.id}')">🔄 Çek</button>
+    </div>`).join('');
+}
+
+function fetchMarket(id){
+  const m=getMkt(id);
+  const btn=document.getElementById('fb-'+id);
+  const lbl=document.getElementById('fl-'+id);
+  const res=document.getElementById('fr-'+id);
+  btn.textContent='⏳...';btn.className='fetch-btn loading';
+  setTimeout(()=>{
+    const now=new Date();
+    lbl.textContent='Son kontrol: '+now.toLocaleTimeString('tr-TR');
+    btn.textContent='✅ Tamam';btn.className='fetch-btn';
+    res.textContent='→ Broşür sayfası açılıyor...';res.className='fetch-result show';
+    window.open(m.url,'_blank');
+    showToast(m.name+' broşür sayfası açıldı');
+    setTimeout(()=>{btn.textContent='🔄 Çek';res.className='fetch-result';},3500);
+  },1200);
+}
+
+function fetchAll(){MARKETS.forEach((m,i)=>setTimeout(()=>fetchMarket(m.id),i*700));}
+
+function renderAdminMktList(){
+  document.getElementById('adminMarketList').innerHTML=MARKETS.map(m=>`
+    <div class="mkt-row-admin">
+      <div class="mkt-logo-sm" style="background:${m.bg}">${logoEl(m)}</div>
+      <div class="mkt-row-info">
+        <div class="mkt-row-name">${m.name}</div>
+        <div class="mkt-row-url">${m.url}</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="icon-btn" style="color:var(--blue)" onclick="window.open('${m.url}','_blank')" title="Siteyi Aç">🔗</button>
+        <button class="icon-btn" onclick="fetchMarket('${m.id}')" title="Çek">🔄</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderDashboard(){
+  document.getElementById('dashMktStatus').innerHTML=MARKETS.map(m=>{
+    const cnt=brosurler.filter(b=>b.marketId===m.id&&b.status==='live').length;
+    return `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05)">
+      <span style="font-size:16px">${m.fb}</span>
+      <span style="font-size:13px;flex:1">${m.name}</span>
+      <span style="font-size:11px;font-weight:600;color:${cnt>0?'var(--green)':'var(--txt3)'};background:${cnt>0?'rgba(34,197,94,0.1)':'rgba(255,255,255,0.04)'};padding:3px 8px;border-radius:6px">${cnt>0?cnt+' broşür':'—'}</span>
+    </div>`;
+  }).join('');
+}
+
+function updateStats(){
+  const s=document.getElementById('stat-brosur');if(s)s.textContent=brosurler.length;
+  const f=document.getElementById('stat-favs');if(f)f.textContent=favIds.size;
+}
+
+// AD SAVES
+function saveAd(type){
+  if(type==='banner1'){
+    document.getElementById('ad1Title').textContent=document.getElementById('aad2Title').value;
+    document.getElementById('ad1Sub').innerHTML=document.getElementById('aad2Sub').value.replace(/\n/g,'<br>');
+    document.getElementById('ad1Icon').textContent=document.getElementById('aad2Icon').value;
+  }else if(type==='banner2'){
+    document.getElementById('ad2Title').textContent=document.getElementById('aad3Title').value;
+    document.getElementById('ad2Sub').innerHTML=document.getElementById('aad3Sub').value.replace(/\n/g,'<br>');
+  }else if(type==='detail'){
+    document.getElementById('detailAdContent').innerHTML=document.getElementById('aad4Content').value;
+  }else if(type==='banner3'){
+    document.getElementById('ad4Title').textContent=document.getElementById('aad5Title').value;
+    document.getElementById('ad4Sub').innerHTML=document.getElementById('aad5Sub').value.replace(/\n/g,'<br>');
+  }
+  showToast('💾 Reklam güncellendi!');
+}
+
+// USER UPLOAD
+function handleUserUpload(event){
+  Array.from(event.target.files).forEach(f=>{
+    const r=new FileReader();
+    r.onload=e=>{userUploads.unshift({id:Date.now(),name:f.name.replace(/\.[^.]+$/,''),src:e.target.result,date:new Date().toLocaleDateString('tr-TR'),type:f.type});renderUserUploads();};
+    r.readAsDataURL(f);
+  });
+  event.target.value='';
+  showToast('📤 Yüklendi!');
+}
+function renderUserUploads(){
+  const el=document.getElementById('userUploadsGrid');
+  if(!userUploads.length){el.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--txt2)"><div style="font-size:36px;margin-bottom:10px">📭</div><div>Henüz yüklenen broşür yok</div></div>`;return;}
+  el.innerHTML=userUploads.map(u=>`
+    <div style="background:var(--bg2);border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.06)">
+      <div style="height:120px;background:var(--bg3);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative">
+        ${u.type.startsWith('image')?`<img src="${u.src}" style="width:100%;height:100%;object-fit:cover">`:'<span style="font-size:32px">📄</span>'}
+        <button onclick="userUploads=userUploads.filter(x=>x.id!=${u.id});renderUserUploads()" style="position:absolute;top:5px;right:5px;background:rgba(0,0,0,0.6);border:none;color:#fff;width:22px;height:22px;border-radius:50%;font-size:11px;cursor:pointer">✕</button>
+      </div>
+      <div style="padding:8px 10px">
+        <div style="font-size:11px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${u.name}</div>
+        <div style="font-size:9px;color:var(--txt2);margin-top:2px">📅 ${u.date}</div>
+      </div>
+    </div>`).join('');
+}
+
+function previewImg(input,previewId,dataId){
+  const f=input.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    document.getElementById(previewId).innerHTML=`<img src="${e.target.result}" style="max-width:100%;max-height:100%;object-fit:contain">`;
+    document.getElementById(dataId).value=e.target.result;
+  };
+  r.readAsDataURL(f);
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+</script>
+</body>
+</html>
